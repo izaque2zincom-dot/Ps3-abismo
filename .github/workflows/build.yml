@@ -26,8 +26,7 @@ jobs:
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
           git clone --depth=1 https://github.com/bucanero/psl1ght-libs.git /tmp/psl1ght-libs
           make -C /tmp/psl1ght-libs/tiny3d clean
-          make -C /tmp/psl1ght-libs/tiny3d
-          sudo env PATH="$PATH" PS3DEV="$PS3DEV" PSL1GHT="$PSL1GHT" PORTLIBS="$PORTLIBS" make -C /tmp/psl1ght-libs/tiny3d install
+          sudo env PATH="$PATH" PS3DEV="$PS3DEV" PSL1GHT="$PSL1GHT" PORTLIBS="$PORTLIBS" make -C /tmp/psl1ght-libs/tiny3d
 
       - name: Descompactar e compilar PKG
         run: |
