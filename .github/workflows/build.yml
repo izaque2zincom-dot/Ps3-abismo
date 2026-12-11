@@ -1,3 +1,4 @@
+
 name: Gerar PS3 PKG
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+
     steps:
       - name: Baixar repositorio
         uses: actions/checkout@v4
@@ -16,17 +18,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl make git python2.7 libelf1 unzip
+
           sudo ln -sf /usr/bin/python2.7 /usr/local/bin/python
+
           curl -sL http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2_amd64.deb -o /tmp/libssl.deb
           sudo dpkg -i /tmp/libssl.deb
+
           curl -sL https://github.com/bucanero/ps3toolchain/releases/download/ubuntu-latest-fad3b5fb/ps3dev-ubuntu-latest-2020-08-31.tar.gz | sudo tar xz -C /
+
           export PS3DEV=/ps3dev
           export PSL1GHT=/ps3dev
           export PORTLIBS=/ps3dev/portlibs/ppu
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
-          git clone --depth=1 https://github.com/bucanero/psl1ght-libs.git /tmp/psl1ght-libs
-          make -C /tmp/psl1ght-libs/tiny3d clean
-          sudo env PATH="$PATH" PS3DEV="$PS3DEV" PSL1GHT="$PSL1GHT" PORTLIBS="$PORTLIBS" make -C /tmp/psl1ght-libs/tiny3d
+
+          git clone --depth=1 https://github.com/wargio/tiny3D.git /tmp/tiny3D
+
+          sudo env PATH="$PATH" \
+            PS3DEV="$PS3DEV" \
+            PSL1GHT="$PSL1GHT" \
+            PORTLIBS="$PORTLIBS" \
+            make -C /tmp/tiny3D
+
+          test -f "$PORTLIBS/lib/libtiny3d.a"
 
       - name: Descompactar e compilar PKG
         run: |
@@ -34,8 +47,11 @@ jobs:
           export PSL1GHT=/ps3dev
           export PORTLIBS=/ps3dev/portlibs/ppu
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
+
           unzip -o abismo_de_pedra_ps3.zip
+
           cd abismo_de_pedra_ps3
+
           make clean
           make CC=ppu-gcc LD=ppu-gcc
           make pkg CC=ppu-gcc LD=ppu-gcc
@@ -47,3 +63,5 @@ jobs:
           path: |
             abismo_de_pedra_ps3/EBOOT.BIN
             abismo_de_pedra_ps3/abismo_de_pedra.pkg
+          if-no-files-found: error
+          
