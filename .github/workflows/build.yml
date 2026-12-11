@@ -48,7 +48,7 @@ jobs:
           export PORTLIBS=/ps3dev/portlibs/ppu
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
 
-          unzip -o abismo_de_pedra_ps3.zip
+          unzip -o abismo_de_pedra_ps3_corrigido.zip
 
           cd abismo_de_pedra_ps3
 
